@@ -54,13 +54,14 @@ data/               Datos experimentales organizados por campaña
   └── <campaña>/
       ├── raw/      CSV crudos (inmutables)
       └── graphs/   Curvas de los resultados
+simulations/        Resultados de las simulaciones de LTspice que usan los logs
 hardware/           Diseños de PCB (KiCad), uno por placa
   └── EVB-TIA-v0/
       └── fab/      Archivos de fabricación enviados (Gerber, BOM, CPL)
 docs/               Documentación de soporte e imágenes de los logs y del README
 ```
 
-> Los `.trc` de la campaña de INTECNUS pesan más de 13 GB y no entran en el repositorio. Se guarda la reducción (`reduccion_archivos.csv` y `reduccion_eventos.npz`, de unos 20 MB) y los análisis se hacen sobre ella sin volver a leer los crudos (LOG 22).
+> Los `.trc` de la campaña de INTECNUS son 1758 archivos y pesan 17.5 GB, por lo que no entran en el repositorio. La campaña está en el LOG 22 y su análisis completo, hecho desde los `.trc`, en el LOG 23.
 
 ---
 
@@ -72,10 +73,11 @@ docs/               Documentación de soporte e imágenes de los logs y del READ
 >
 > ```
 > logs/
->  ├── 1 LOG — Lunes 3 de agosto de 2026.md
->  ├── 2 LOG — Lunes 10 de agosto de 2026.md
+>  ├── 01 LOG — Lunes 3 de agosto de 2026.md
+>  ├── 02 LOG — Lunes 10 de agosto de 2026.md
 >  ├── ...
->  └── 22 LOG — Viernes 20 de noviembre de 2026.md   ← último LOG del primer cuatrimestre
+>  ├── 22 LOG — Viernes 20 de noviembre de 2026.md     ← últimas mediciones del primer cuatrimestre
+>  └── 23 LOG — Miércoles 30 de diciembre de 2026.md   ← análisis de la campaña de INTECNUS
 > ```
 
 ---
@@ -136,15 +138,17 @@ El fotón de 511 keV interactúa en el centellador, la luz llega al SiPM a trav�
 | 02/11 | Placa del SiPM para BETA, llegada de la EVB-TIA v0, primeros pulsos, espectro de fotoelectrones y barridos de V_ov y R_F | 4 y 5 |
 | 09/11 | Primeros eventos de centelleo con LYSO, estilo gráfico del PI, escala de energía con el Lu-176 y Monte Carlo del cristal | 6 y 7 |
 | 16/11 | Mediciones con F-18 en INTECNUS, primero cualitativas y después una campaña con GSO junto con Lara Torletti | 8 y 9 |
-| 23/11 | Reducción y análisis exploratorio de la campaña de INTECNUS, cierre del cuatrimestre con el LOG 22 | 🏁 |
+| 23/11 | Reducción y análisis exploratorio de la campaña de INTECNUS, cierre de las mediciones del cuatrimestre con el LOG 22 | 🏁 |
+| 21/12 | Revisión de las mediciones del cuatrimestre, con un único rango de ajuste para la V_br de los 10 SiPM, y análisis de la campaña de INTECNUS desde los `.trc` | |
+| 28/12 | Cierre del análisis de INTECNUS con el LOG 23 | |
 
 </details>
 
 ---
 
-### 🏁 Cierre del primer cuatrimestre (agosto a noviembre de 2026)
+### 🏁 Cierre del primer cuatrimestre (agosto a diciembre de 2026)
 
-Con el LOG 22 se cierra la primera parte del PI, con 22 LOGs y 9 hitos.
+Con el LOG 22 se cerraron las mediciones de la primera parte del PI, y con el LOG 23, el análisis de la campaña de INTECNUS. Son 9 hitos en total.
 
 El cuatrimestre arrancó por el sensor. Se armó un banco I-V automatizado y se caracterizaron los 10 SiPM del lote, que mostraron una dispersión de V_br lo suficientemente chica como para pensar en una matriz multipixel. El 60035 tiene tanta capacidad que no se puede leer sin amplificar, así que después de ver los primeros fotones individuales con una placa comercial se simuló y diseñó una placa propia, la EVB-TIA v0, que se mandó a fabricar en octubre. En paralelo, el banco térmico pasó de ser un setup armado para una medición a un instrumento propio, BETA.
 
@@ -152,18 +156,25 @@ Las placas llegaron a principios de noviembre y en pocos días pasaron de mostra
 
 El cuatrimestre cerró en INTECNUS, midiendo con el F-18, que es el radiofármaco objetivo del PI. Una primera medición confirmó que la placa lo detecta, y en la segunda hicimos con Lara Torletti, en el marco de su tesis de maestría, una campaña completa con GSO en la que la placa resuelve el fotopico de 511 keV.
 
+En diciembre se analizó esa campaña desde los datos crudos. Con el cristal de 6 mm, el fotopico tiene una FWHM de 11.79 % midiendo el área del pulso. La altura resultó proporcional al área y da 12.67 %, un dato para decidir si la electrónica que sigue necesita integrar el pulso.
+
 #### Resultados principales
 
 | Magnitud | Valor | Fuente | Estado |
 |---|---|---|---|
 | Dispersión de V_br intra-lote | σ ≈ 20 mV (10 SiPM) | LOG 3 | Medido |
-| Offset de V_br entre lotes | ~141 mV | LOG 3 | Medido |
+| Diferencia de V_br entre lotes | 81 mV (*) | Datos del LOG 3 | Medido |
 | Tensión de ganancia nula y capacidad de microcelda | V_0 = 24.46 ± 0.08 V, C_cel = 175 fF | LOG 18 | Medido |
 | Carga por avalancha (Q_SPE) a 2.5 V nominal | 481 fC | LOG 18 | Provisoria |
 | Forma del pulso de centelleo contra el modelo | coincide dentro de ~2 % | LOG 19 | Medido |
 | Escala de energía con el Lu-176 | k ≈ 2.0 ± 0.1 avalanchas/keV | LOG 20 | Preliminar, un punto |
 | Colección de luz del LYSO | ≈ 18 % (diseño 25 a 50 %) | LOG 20 | Inferencia |
-| Resolución del fotopico de 511 keV con GSO | FWHM 11.8 a 18.6 % | LOG 22 | Medido, calibración de un punto |
+| Resolución del fotopico de 511 keV, GSO de 6 mm | FWHM 11.79 ± 0.05 % por área y 12.67 ± 0.09 % por altura | LOG 23 | Medido, calibración de un punto |
+| Resolución según el largo del GSO, a 15 cm y sin tungsteno | FWHM 12.0 % (6 mm), 18.1 % (15 mm) y 18.6 % (20 mm) | LOG 23 | Medido, un cristal de cada largo |
+| Umbral en 400 keV, GSO de 6 mm | conserva todo el fotopico, y el 84 % de las cuentas es fotopico | LOG 23 | Calculado sobre los pulsos grabados |
+| Tiempo de integración, GSO de 6 mm | 150 ns desde el trigger resuelven igual que 400 ns | LOG 23 | Calculado sobre los pulsos grabados |
+
+(*) El LOG 3 da ~141 mV. En diciembre se volvieron a ajustar los mismos datos, con el mismo rango para los 10 SiPM (25 a 27.5 V) y sin las lecturas afectadas cerca de 100 nA. La dispersión dentro de cada lote queda en 17 y 25 mV.
 
 ---
 
@@ -172,7 +183,7 @@ El cuatrimestre cerró en INTECNUS, midiendo con el F-18, que es el radiofármac
 Durante los finales el trabajo de laboratorio queda en pausa, y en el receso de verano sigue con lo siguiente:
 
 1. **Escuela ICTP-IAEA (enero 2027).** Voy a usar las herramientas de análisis de datos del curso para el dataset de INTECNUS.
-2. **Análisis de los datos de INTECNUS.** El LOG 22 tiene solo un análisis exploratorio preliminar de una parte de la campaña. Queda hacerlo completo, con el fantoma NEMA, los perfiles lateral y angular, la comparación entre largos de cristal y el decaimiento del F-18 en las series.
+2. **Datos de INTECNUS.** El análisis de la campaña está hecho (LOG 23), salvo el fantoma NEMA. Las preguntas que dejó abiertas, como cuánto cambia la luz al volver a montar un cristal o cuánto de la direccionalidad se debe al tungsteno, necesitan mediciones nuevas.
 3. **Estado del arte.** Lectura de papers sobre sondas gamma de alta energía para F-18, sondas beta y de positrones con SiPM, sistemas multipixel y cámaras gamma intraoperatorias, como base del capítulo de estado del arte de la tesis.
 4. **Banco óptico.** En el marco de la materia Física de Láseres estoy diseñando un banco óptico para el SiPM con el láser de 840 nm doblado en frecuencia (420 nm, pulsos de 100 fs). La idea es caracterizar la respuesta impulsiva del SiPM y controlar la cantidad de fotones que le llegan, de forma que el SPE se pueda medir con mucha más precisión. Con suerte lo vamos a poder implementar en el laboratorio de óptica de los físicos, y cubriría el banco con luz pulsada de la propuesta.
 
@@ -189,7 +200,7 @@ BETA queda como algo en lo que voy a estar pensando y optimizando durante el rec
 - **Datos.** `{modelo}_{numero}_{YYYYMMDD}.csv`
 - **Capturas del LeCroy.** `C1Vov<V_ov>_RF<R_F>_NNNNN.trc`, con V_ov nominal, R_F en Ω y `p` como punto decimal (ej: `C1Vov2p5_RF2200_00000.trc`)
 - **Capturas de INTECNUS.** `med_<n>_pd<cristal>_X<cm>_Y<cm>_A<grados>_med`, donde X es la posición lateral, Y la distancia entre la fuente y la placa y A el ángulo, con `p` como punto decimal y `neg` como signo menos. Una `W` después del cristal indica blindaje de tungsteno
-- **Logs.** `N LOG — Día D de mes de AAAA.md`
+- **Logs.** `NN LOG — Día D de mes de AAAA.md`. El 07a (31/08) y el 08a (15/09) cubren sesiones intermedias
 - **Dispositivos.** `MFC60035_XX`, numerados en orden de medición
 - **Figuras.** Todas con `estilo_pi.py`, según `GUIA_Estilo_Graficos.md`
 
