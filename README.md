@@ -150,7 +150,7 @@ El fotón de 511 keV interactúa en el centellador, la luz llega al SiPM a trav�
 
 Con el LOG 22 se cerraron las mediciones de la primera parte del PI, y con el LOG 23, el análisis de la campaña de INTECNUS. Son 9 hitos en total.
 
-El cuatrimestre arrancó por el sensor. Se armó un banco I-V automatizado y se caracterizaron los 10 SiPM del lote, que mostraron una dispersión de V_br lo suficientemente chica como para pensar en una matriz multipixel. El 60035 tiene tanta capacidad que no se puede leer sin amplificar, así que después de ver los primeros fotones individuales con una placa comercial se simuló y diseñó una placa propia, la EVB-TIA v0, que se mandó a fabricar en octubre. En paralelo, el banco térmico pasó de ser un setup armado para una medición a un instrumento propio, BETA.
+El cuatrimestre arrancó por el sensor. Se armó un banco I-V automatizado y se caracterizaron los 10 SiPM del lote, que mostraron una dispersión de V_br lo suficientemente chica como para pensar en una matriz multipixel. El 60035 tiene tanta capacidad que no se puede leer sin amplificar, así que después de ver los primeros fotones individuales con una placa previsoria se simuló y diseñó una placa propia, la EVB-TIA v0, que se mandó a fabricar en octubre. En paralelo, el banco térmico pasó de ser un setup armado para una medición a un instrumento propio, BETA.
 
 Las placas llegaron a principios de noviembre y en pocos días pasaron de mostrar los primeros pulsos a dar un espectro de fotoelectrones que coincide con la simulación. Después se acopló el LYSO, cuya radiactividad propia sirvió para ver los primeros eventos de centelleo y sacar una escala de energía sin usar fuentes.
 
